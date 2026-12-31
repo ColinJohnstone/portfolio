@@ -160,7 +160,7 @@
 
   /* ---------- nav scroll-spy (home) ---------- */
   const links = $$('[data-nav] a');
-  const spyMap = [['security', '#security'], ['piping', '#piping'], ['projects', '#projects']]
+  const spyMap = [['experience', '#experience'], ['skills', '#skills'], ['projects', '#projects']]
     .map(([k, s]) => [k, $(s)]).filter(([, el]) => el);
   function spy() {
     if (!spyMap.length) return;

@@ -158,14 +158,6 @@ ul,ol{padding:0;list-style:none}
 .glance dd span{color:var(--ink-3)}
 
 /* 9 · stats -------------------------------------------------------------------------------------- */
-.stats{padding-block:clamp(16px,3vw,32px) clamp(56px,8vw,112px)}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
-.stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:14px;padding:22px 24px 8px 0;border-right:1px solid var(--line)}
-.stat+.stat{padding-left:24px}
-.stat:last-child{border-right:0}
-.stat dd{color:var(--ink);font:500 clamp(2.8rem,6vw,5.4rem)/.95 var(--font);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.stat dd small{font-size:.45em;letter-spacing:-.02em;color:var(--ink-3);margin-left:.06em}
-.stat dt{font:500 .75rem/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);max-width:26ch}
 
 /* 10 · sections & records -------------------------------------------------------------------------------------- */
 .section{position:relative;padding-block:clamp(64px,9vw,128px)}
@@ -176,6 +168,7 @@ ul,ol{padding:0;list-style:none}
 .record time{font:500 .78rem var(--mono);color:var(--ink-3)}
 .record h3{color:var(--ink);font:600 clamp(1.25rem,1.1rem + .6vw,1.65rem)/1.15 var(--font);letter-spacing:-.035em}
 .record p{margin-top:6px;font-size:.96rem;max-width:56ch}
+.record.roles li{grid-template-columns:6.2rem minmax(0,1fr) auto}
 .record .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.9rem}
 .record .kind{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
 
@@ -266,6 +259,14 @@ ul,ol{padding:0;list-style:none}
 .side-body h4{color:var(--ink);font:600 clamp(1.5rem,1.25rem + .9vw,2rem)/1.05 var(--font);letter-spacing:-.04em}
 .side-body p{font-size:.97rem}
 .side-body .actions{margin-top:4px}
+
+/* home: selected projects */
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,48px)}
+.work-card{display:grid;gap:10px;align-content:start;color:inherit;text-decoration:none}
+.work-card .side-shot{display:block;margin-bottom:10px}
+.work-card:hover .side-shot img{transform:scale(1.025)}
+.work-card p{font-size:.97rem;color:var(--ink-2)}
+.section-head>.actions{justify-self:end;align-self:end}
 
 /* 15 · lightbox ------------------------------------------------------------------------------------------------------------ */
 .lightbox{position:fixed;inset:0;z-index:400;display:grid;grid-template-rows:1fr auto;place-items:center;padding:clamp(56px,7vw,80px) clamp(14px,4vw,64px) 22px;background:rgba(8,9,8,.93);
@@ -431,12 +432,8 @@ html:not(.js) .bars .track i{width:var(--w)}
   .menu-btn{display:inline-flex;align-items:center}
   .header-actions .btn{display:none}
   .hero-lower,.about-grid{grid-template-columns:1fr}
-  .stat-grid{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(3){padding-left:0}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .stat:nth-child(n+3){padding-top:22px}
-  .cards-3,.cards-2,.sub-grid,.side-grid{grid-template-columns:1fr}
+  .cards-3,.cards-2,.sub-grid,.side-grid,.work-grid{grid-template-columns:1fr}
+  .section-head>.actions{justify-self:start}
   .side-card{max-width:640px}
   .project-head{grid-template-columns:2.6rem minmax(0,1fr)}
   .project-head .chips{grid-column:2;justify-content:flex-start;padding-bottom:0}
@@ -463,11 +460,11 @@ html:not(.js) .bars .track i{width:var(--w)}
   .bar-row{grid-template-columns:78px 1fr 36px}
   .facts.three{grid-template-columns:1fr}
   .facts.three div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .record li{grid-template-columns:1fr;gap:4px}
+  .record li,.record.roles li{grid-template-columns:1fr;gap:4px}
   .record .kind{order:-1}
   .device-bar .tag{display:none}
   .about-top{grid-template-columns:1fr}
-  .portrait{order:-1}
+  .about-top .portrait{order:-1}
   .lb-prev,.lb-next{top:auto;bottom:18px;translate:0 0}
   .lb-prev{left:calc(50% - 60px)}.lb-next{right:calc(50% - 60px)}
 }

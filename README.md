@@ -2,8 +2,9 @@
 
 Hand-written static site: HTML, CSS and a little JavaScript. No framework, no build step, no runtime dependencies.
 
-- `index.html` — home: hero, highlights, security, piping and teaching, projects (Pipe Stats, then smaller side projects), contact
-- `about/index.html` — About: career timeline, security, teaching, piping record, IRONMAN 70.3 splits
+- `index.html` — home, written for employers: experience, skills and recognition, three selected projects, outside work, contact
+- `projects/index.html` — every project in full: Pipe Stats, then the side projects, with galleries
+- `about/index.html` — About: career timeline, security, teaching, piping record, running and triathlon
 - `404.html` — not-found page
 - `assets/css/site.css` — the whole design system (tokens for light and dark, layout, components)
 - `assets/js/ui.js` — theme, header, reveals, counters, hero grid, scroll-spy, timeline filters
@@ -30,7 +31,7 @@ All links are relative, so the site works at that sub-path or at the root of a c
 
 ## Editing content
 
-Everything is plain HTML. Pipe Stats is the `<article class="project">` in `index.html`; the smaller projects are `<article class="side-card">` elements under it. A side card shows one main screenshot, and any `<figure data-lb hidden>` inside it becomes another slide in the lightbox. Screenshots live in `assets/img/`. Security highlights are the `<ul class="record">` lists, and the About timeline is the `<ol class="timeline">` in `about/index.html` (newest first).
+Everything is plain HTML. Pipe Stats is the `<article class="project">` in `projects/index.html`; the smaller projects are `<article class="side-card">` elements under it. A side card shows one main screenshot, and any `<figure data-lb hidden>` inside it becomes another slide in the lightbox. Screenshots live in `assets/img/`. The home page shows three of them as `<a class="work-card">` links, and old `#project` links to the home page redirect. Experience and awards are the `<ul class="record">` lists, and the About timeline is the `<ol class="timeline">` in `about/index.html` (newest first).
 
 ## About the screenshots
 
