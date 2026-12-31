@@ -16,7 +16,7 @@
   const SUN = '#i-sun', MOON = '#i-moon';
   function paintTheme(t) {
     const meta = $('meta[name=theme-color]');
-    if (meta) meta.content = t === 'dark' ? '#0a0b0a' : '#f5f5f2';
+    if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim() || (t === 'dark' ? '#0a0b0a' : '#f5f5f2');
     if (themeBtn) {
       themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
       const use = $('use', themeBtn);
@@ -35,6 +35,54 @@
       if (document.startViewTransition && !reduce()) document.startViewTransition(() => setTheme(next));
       else setTheme(next);
     });
+  }
+
+  /* ---------- style picker (assets/css/styles.css) ----------
+     ?style=resume in a link opens the site in that style and is remembered. */
+  const STYLES = [
+    ['standard', 'Standard', 'Clean and modern'],
+    ['resume', 'Résumé', 'A typeset document'],
+    ['poster', 'Poster', 'Bold red and black print'],
+    ['manual', 'Manual', 'Numbered technical reference'],
+    ['highland', 'Highland', 'Bottle green and tartan'],
+  ];
+  const actions = $('.header-actions');
+  if (actions) {
+    const pick = document.createElement('div');
+    pick.className = 'style-pick';
+    pick.innerHTML = '<button class="style-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="style-menu">Style</button>'
+      + '<div class="style-menu" id="style-menu" role="menu" aria-label="Site style" hidden>'
+      + STYLES.map(([k, n, d]) => `<button type="button" role="menuitemradio" data-style-id="${k}"><i class="sw-${k}" aria-hidden="true">Aa</i><b>${n}</b><span>${d}</span></button>`).join('')
+      + '</div>';
+    actions.prepend(pick);
+    const btn = $('.style-btn', pick), list = $('.style-menu', pick), items = $$('[data-style-id]', list);
+    const current = () => root.getAttribute('data-style') || 'standard';
+    const mark = () => items.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.styleId === current())));
+    const open = (on) => {
+      list.hidden = !on; btn.setAttribute('aria-expanded', String(on));
+      if (on) (items.find((b) => b.dataset.styleId === current()) || items[0]).focus();
+    };
+    const save = (k) => { try { localStorage.setItem('style', k); } catch (e) { /* private mode */ } };
+    const apply = (k) => {
+      if (k === 'standard') root.removeAttribute('data-style'); else root.setAttribute('data-style', k);
+      save(k); mark(); paintTheme(root.getAttribute('data-theme'));
+      const u = new URL(location.href);
+      if (u.searchParams.has('style')) { u.searchParams.delete('style'); history.replaceState(null, '', u); }
+    };
+    const asked = new URLSearchParams(location.search).get('style');
+    if (STYLES.some(([k]) => k === asked)) save(asked);
+    mark();
+    btn.addEventListener('click', () => open(list.hidden));
+    items.forEach((b) => b.addEventListener('click', () => { apply(b.dataset.styleId); open(false); btn.focus({ preventScroll: true }); }));
+    pick.addEventListener('keydown', (e) => {
+      if (list.hidden) return;
+      const i = items.indexOf(document.activeElement);
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); items[(to + items.length) % items.length].focus(); }
+      if (e.key === 'Escape') { open(false); btn.focus(); }
+    });
+    document.addEventListener('pointerdown', (e) => { if (!list.hidden && !pick.contains(e.target)) open(false); });
+    pick.addEventListener('focusout', (e) => { if (e.relatedTarget && !pick.contains(e.relatedTarget)) open(false); });
   }
 
   /* ---------- mobile menu ---------- */

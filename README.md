@@ -7,10 +7,11 @@ Hand-written static site: HTML, CSS and a little JavaScript. No framework, no bu
 - `about/index.html` — About: career timeline, security, teaching, piping record, running and triathlon
 - `404.html` — not-found page
 - `assets/css/site.css` — the whole design system (tokens for light and dark, layout, components)
-- `assets/js/ui.js` — theme, header, reveals, counters, hero grid, scroll-spy, timeline filters
+- `assets/css/styles.css` — the four alternative styles (Résumé, Poster, Manual, Highland), chosen with the Style button in the header or a link such as `?style=resume`
+- `assets/js/ui.js` — theme, style picker, header, reveals, counters, hero grid, scroll-spy, timeline filters
 - `assets/js/gallery.js` — screenshot tabs and the lightbox
 - `assets/img/` — optimised WebP screenshots and the portrait
-- `assets/fonts/` — Geist and Geist Mono (SIL Open Font License, licences included)
+- `assets/fonts/` — Geist and Geist Mono, plus one family per alternative style: Source Serif 4, Archivo, IBM Plex, Bitter (SIL Open Font License, licences included)
 
 ## Preview locally
 
