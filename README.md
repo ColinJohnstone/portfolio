@@ -22,9 +22,9 @@ python3 -m http.server 8000
 
 The site is hosted directly from this repository; nothing is deployed anywhere else.
 
-1. Merge to `main`.
-2. In the repository go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** (one-time).
-3. Every push to `main` runs `.github/workflows/pages.yml` and publishes to `https://colinjohnstone.github.io/portfolio/`.
+In **Settings → Pages** the source is **Deploy from a branch** (`main`, `/ (root)`). Every push to `main` is published to `https://colinjohnstone.github.io/portfolio/` by GitHub's own "pages build and deployment" run.
+
+`.github/workflows/pages.yml` is a manual fallback only. Don't add a push trigger to it: two deployments at once make both fail.
 
 All links are relative, so the site works at that sub-path or at the root of a custom domain.
 
@@ -36,5 +36,7 @@ Everything is plain HTML. Pipe Stats is the `<article class="project">` in `inde
 
 - **Pipe Stats, PipeMaster, Pipedle, Pipenections, Connections, Flows, Phish or Legit?, SecTor 2026, CISSPrep**: captured from the live sites or from their source run locally (Pipe Stats pages, because the live site was behind a bot check).
 - **Fuel Quest and Training Dashboard** are private. Their screenshots come from the real, unmodified apps running locally on generated demo data (a "Demo Athlete"), never from personal logs. The pages say so.
+- **NetWatch** is private too. It runs unmodified on a made-up household with documentation-only network addresses. No real devices appear.
+- **Smarty Party** uses the screenshots from its own repository. **T3 Garmin Bridge** has no screenshots yet, so its card shows a diagram.
 
 The social preview image (`assets/og.png`) is 1200 × 630.

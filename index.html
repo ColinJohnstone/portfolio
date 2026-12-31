@@ -223,9 +223,10 @@
           <li><b>Connections:</b> a map of who competes against whom, with solo players and bands clustered by the contests they share, and the judges who judge them</li>
           <li><b>Flows:</b> Sankey diagrams of how players and bands move between grades from season to season, and which societies they travel to</li>
           <li><b>Profiles</b> you can claim, follow and correct, and a form to submit missing results</li>
+          <li><b>Simple view:</b> a calmer version of the site with fewer sections and no moving effects</li>
         </ul>
-        <dl class="facts reveal"><div><dd>3,471</dd><dt>competitions</dt></div><div><dd>13,593</dd><dt>competitors</dt></div><div><dd>258,016</dd><dt>results</dt></div><div><dd>1999</dd><dt>data from</dt></div></dl>
-        <p class="label reveal">Built with <b>Next.js 16, React 19, TypeScript, Tailwind 4, Supabase, MapLibre GL</b><br>Totals counted from the database, November 2026: 190,808 solo and 67,208 band results</p>
+        <dl class="facts reveal"><div><dd>3,776</dd><dt>competitions</dt></div><div><dd>15,079</dd><dt>competitors</dt></div><div><dd>278,058</dd><dt>results</dt></div><div><dd>1999</dd><dt>data from</dt></div></dl>
+        <p class="label reveal">Built with <b>Next.js 16, React 19, TypeScript, Tailwind 4, Supabase, MapLibre GL</b><br>Totals counted from the database, December 2026: 209,666 solo and 68,392 band results</p>
         <div class="actions reveal">
           <a class="btn btn-primary" href="https://pipestats.app" target="_blank" rel="noopener">Visit pipestats.app <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="https://pipestats.app/competitors/johnstone-colin" target="_blank" rel="noopener">My profile <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -332,6 +333,61 @@
       <p class="reveal">Smaller things I built to try an idea. Click a screenshot to see more of each.</p>
     </div>
     <div class="side-grid">
+
+      <article class="side-card reveal" id="netwatch" data-gallery="NetWatch">
+        <figure class="side-main" data-lb data-caption="<b>Overview.</b> Devices online, live bandwidth, a network map and alerts.">
+          <div class="side-shot"><img src="assets/img/nw-overview.webp" width="1440" height="900" alt="NetWatch overview with devices online, download and upload speed, a security grade, a bandwidth chart, a network map and alerts." loading="lazy"><span class="side-count">8 screenshots</span></div>
+          <div class="side-phone" aria-hidden="true"><div class="phone"><div class="screen"><img src="assets/img/m-netwatch.webp" width="780" height="1688" alt="" loading="lazy"></div></div></div>
+        </figure>
+        <figure data-lb hidden data-caption="<b>Devices.</b> What each device is, who owns it, how it connects and what it is using right now."><img src="assets/img/nw-devices.webp" width="1440" height="900" alt="NetWatch device list with type, owner, connection, signal strength and live download and upload rates." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Usage.</b> Data used per hour, by device type, by person and by device."><img src="assets/img/nw-usage.webp" width="1440" height="900" alt="NetWatch usage page with an hourly bar chart, two ring charts and a treemap of devices." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Analytics.</b> Any date range, compared with the period before, with a busiest-hours heatmap."><img src="assets/img/nw-analytics.webp" width="1440" height="900" alt="NetWatch analytics page with daily data use, a busiest-hours heatmap and a comparison table." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Internet.</b> Latency, packet loss, DNS speed, uptime and speed-test history."><img src="assets/img/nw-internet.webp" width="1440" height="900" alt="NetWatch internet page with ping, packet loss, DNS lookup time, uptime and a latency chart." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Security checklist.</b> Router settings and devices, each with where to fix it."><img src="assets/img/nw-security.webp" width="1440" height="900" alt="NetWatch security checklist with a grade of A minus and items such as WPS, firmware and Wi-Fi encryption." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Pen test.</b> A test of your own network, with a plan that lists what to fix first."><img src="assets/img/nw-pentest.webp" width="1440" height="900" alt="NetWatch pen test page with a score of 84, score history and a hardening plan." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>On a phone.</b> Simple view, with the short version of how the network is doing."><img src="assets/img/m-netwatch.webp" width="780" height="1688" alt="NetWatch simple view on a phone, saying the network is mostly fine with a few things to look at." loading="lazy"></figure>
+        <div class="side-body">
+          <div class="side-title"><h4>NetWatch</h4><span class="chip chip-private"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private</span></div>
+          <p>A home network monitor that runs on my own computer. It lists every device, reads per-device bandwidth from an ASUS router and logs outages and speed tests. It also alerts on new devices, ARP spoofing, port scans and rogue DHCP servers, and it can run a basic security test of the network and say what to fix first.</p>
+          <p class="label">Python, Flask, Scapy, SQLite</p>
+          <p class="note">Private, so these are screenshots. They show the real app running on demo data for a made-up household.</p>
+        </div>
+      </article>
+
+      <article class="side-card reveal" id="smarty-party" data-gallery="Smarty Party">
+        <figure class="side-main" data-lb data-caption="<b>Title screen.</b>">
+          <div class="side-shot"><img src="assets/img/sp-title.webp" width="1440" height="810" alt="Smarty Party title screen with a game board and eight pixel-art characters." loading="lazy" style="object-position:center"><span class="side-count">6 screenshots</span></div>
+        </figure>
+        <figure data-lb hidden data-caption="<b>Game menu.</b> Fourteen games in four groups."><img src="assets/img/sp-menu.webp" width="1440" height="810" alt="Smarty Party menu with The Big Show, Party Night and Boss Battle." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Boss Battle.</b> Everyone plays together against the Bookwyrm."><img src="assets/img/sp-boss-battle.webp" width="1440" height="810" alt="Boss Battle: a pixel-art dragon made of books beside a question about a probe orbiting Jupiter." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Picture This.</b> Picture questions, answered with the buttons."><img src="assets/img/sp-picture-this.webp" width="1440" height="810" alt="Picture This: a bed plus a bug, with four possible words." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Timeline.</b> Put events in the right order."><img src="assets/img/sp-timeline.webp" width="1440" height="810" alt="Timeline game placing comic characters by the year they first appeared." loading="lazy"></figure>
+        <figure data-lb hidden data-caption="<b>Step Up.</b> Pick a harder question to climb faster."><img src="assets/img/sp-step-up.webp" width="1440" height="810" alt="Step Up game with three question choices and a staircase to the top." loading="lazy"></figure>
+        <div class="side-body">
+          <div class="side-title"><h4>Smarty Party</h4><span class="chip">Open source</span></div>
+          <p>A party quiz for one to eight players, made for a homebrew Nintendo Switch. It also runs on a computer. There are 14 games, about 5,250 questions in 18 categories and computer players for when you’re short of people. The pixel-art characters are drawn in code, and you can add your own questions as text files.</p>
+          <p class="label">Lua, LÖVE</p>
+          <p class="note">A fan-made project, not connected with Nintendo.</p>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ColinJohnstone/smartyparty" target="_blank" rel="noopener">Source <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="side-card reveal" id="t3-garmin-bridge" data-gallery="T3 Garmin Bridge">
+        <figure class="side-main" data-lb data-caption="<b>How it fits together.</b> A diagram, not a screenshot. The dashed link is built but hasn’t been tested with Zwift.">
+          <div class="side-shot"><img src="assets/img/t3-diagram.webp" width="1440" height="900" alt="Diagram: a Life Fitness T3 treadmill sends data over Bluetooth to a Mac app, which passes it to a Garmin watch and, not yet tested, to Zwift." loading="lazy"><span class="side-count">Diagram</span></div>
+        </figure>
+        <div class="side-body">
+          <div class="side-title"><h4>T3 Garmin Bridge</h4><span class="chip">In progress</span></div>
+          <p>My treadmill doesn’t pair with my Garmin watch, so I wrote a Mac app that sits between them. It reads the treadmill over Bluetooth and appears to the watch as a foot pod, so a treadmill run records the real pace and distance. Next up are testing the Zwift link and finishing a watch app that works without the Mac.</p>
+          <p class="label">Swift, SwiftUI, Core Bluetooth, Python, Monkey C</p>
+          <p class="note">It only reads from the treadmill. It never sends speed or incline commands.</p>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ColinJohnstone/T32Zwift" target="_blank" rel="noopener">Source <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
 
       <article class="side-card reveal" id="fuel-quest" data-gallery="Fuel Quest">
         <figure class="side-main" data-lb data-caption="<b>Dashboard.</b> Level, quests, the daily brief and recovery metrics, on desktop.">
