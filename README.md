@@ -32,6 +32,8 @@ All links are relative, so the site works at that sub-path or at the root of a c
 
 ## Editing content
 
+After changing a CSS or JS file, raise the `?v=` number on its links in all three pages, so browsers don't mix new pages with old files.
+
 Everything is plain HTML. Pipe Stats is the `<article class="project">` in `projects/index.html`; the smaller projects are `<article class="side-card">` elements under it. A side card shows one main screenshot, and any `<figure data-lb hidden>` inside it becomes another slide in the lightbox. Screenshots live in `assets/img/`. The home page shows three of them as `<a class="work-card">` links, and old `#project` links to the home page redirect. Experience and awards are the `<ul class="record">` lists, and the About timeline is the `<ol class="timeline">` in `about/index.html` (newest first).
 
 ## About the screenshots

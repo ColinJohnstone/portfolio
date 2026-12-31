@@ -62,16 +62,41 @@
       list.hidden = !on; btn.setAttribute('aria-expanded', String(on));
       if (on) (items.find((b) => b.dataset.styleId === current()) || items[0]).focus();
     };
-    const save = (k) => { try { localStorage.setItem('style', k); } catch (e) { /* private mode */ } };
-    const apply = (k) => {
+    /* a browser can pair a cached older page with this script: load the styles if the page didn't */
+    if (!$('link[href*="styles.css"]')) {
+      const base = $('link[href*="site.css"]');
+      const extra = document.createElement('link');
+      extra.rel = 'stylesheet';
+      extra.href = base.getAttribute('href').replace('site.css', 'styles.css');
+      base.after(extra);
+    }
+    const known = (k) => STYLES.some(([id]) => id === k);
+    const read = () => { try { return localStorage.getItem('style'); } catch (e) { return null; } };
+    const save = (k) => {
+      try { localStorage.setItem('style', k); return; } catch (e) { /* blocked: use the links below */ }
+      /* storage blocked (private or in-app browsers): carry the choice in this site's own links */
+      $$('a[href]').forEach((a) => {
+        if (a.getAttribute('href').startsWith('#') || a.origin !== location.origin) return;
+        const to = new URL(a.href);
+        to.searchParams.set('style', k);
+        a.href = to.href;
+      });
+    };
+    const show = (k) => {
       if (k === 'standard') root.removeAttribute('data-style'); else root.setAttribute('data-style', k);
-      save(k); mark(); paintTheme(root.getAttribute('data-theme'));
+      mark(); paintTheme(root.getAttribute('data-theme'));
+    };
+    const apply = (k) => {
+      show(k); save(k);
       const u = new URL(location.href);
       if (u.searchParams.has('style')) { u.searchParams.delete('style'); history.replaceState(null, '', u); }
     };
     const asked = new URLSearchParams(location.search).get('style');
-    if (STYLES.some(([k]) => k === asked)) save(asked);
-    mark();
+    if (known(asked)) save(asked);
+    const want = known(asked) ? asked : read();
+    if (known(want) && want !== current()) show(want); else mark();
+    /* the Back button can restore a page as it was before the style changed */
+    addEventListener('pageshow', (e) => { if (e.persisted && known(read()) && read() !== current()) show(read()); });
     btn.addEventListener('click', () => open(list.hidden));
     items.forEach((b) => b.addEventListener('click', () => { apply(b.dataset.styleId); open(false); btn.focus({ preventScroll: true }); }));
     pick.addEventListener('keydown', (e) => {
