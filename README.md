@@ -35,6 +35,7 @@ Everything is plain HTML. Pipe Stats is the `<article class="project">` in `inde
 ## About the screenshots
 
 - **Pipe Stats, PipeMaster, Pipedle, Pipenections, Connections, Flows, Phish or Legit?, SecTor 2026, CISSPrep**: captured from the live sites or from their source run locally (Pipe Stats pages, because the live site was behind a bot check).
+- **Running and triathlon numbers** on the About page come from Colin's Strava recordings up to 30 December 2026 (889 runs, rides and swims, with one double-recorded run dropped). Update them by hand.
 - **Fuel Quest and Training Dashboard** are private. Their screenshots come from the real, unmodified apps running locally on generated demo data (a "Demo Athlete"), never from personal logs. The pages say so.
 - **NetWatch** is private too. It runs unmodified on a made-up household with documentation-only network addresses. No real devices appear.
 - **Smarty Party** uses the screenshots from its own repository. **T3 Garmin Bridge** has no screenshots yet, so its card shows a diagram.

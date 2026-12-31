@@ -345,11 +345,23 @@ ul,ol{padding:0;list-style:none}
 .leg .k{font:500 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .leg b{color:var(--ink);font:500 1.9rem/1 var(--font);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .leg span{font-size:.86rem;color:var(--ink-2)}
+.perf{display:grid;gap:clamp(44px,5vw,64px);min-width:0}
+.perf-block{display:grid;gap:18px;min-width:0}
+.perf-note{font-size:.84rem;line-height:1.55;color:var(--ink-3);max-width:62ch}
+.years{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+.years th,.years td{padding:12px 8px 12px 0;text-align:right;border-bottom:1px solid var(--line)}
+.years th:first-child{text-align:left}
+.years thead th{font:500 .68rem/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.years tbody th{font-weight:550;color:var(--ink)}
+.years .hrs{width:34%;padding-right:0;position:relative}
+.years thead th:last-child{padding-right:0}
+.years .hrs i{position:absolute;left:18px;top:50%;height:8px;margin-top:-4px;width:calc((100% - 62px)*var(--w));background:var(--accent);border-radius:2px}
 .racelog{display:grid;margin-top:6px}
 .racelog li{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font-size:.95rem}
 .racelog time{font:500 .75rem var(--mono);color:var(--ink-3)}
 .racelog b{color:var(--ink);font-weight:550}
-.racelog span:last-child{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.racelog.times span:last-child{font:500 1rem var(--font);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.racelog:not(.times) span:last-child{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
 .cards-3,.cards-2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{display:grid;gap:12px;align-content:start;padding-top:18px;border-top:1px solid var(--ink)}
@@ -428,7 +440,10 @@ html:not(.js) .bars .track i{width:var(--w)}
   .tl-item::before{top:6px;left:1px}
   .race-legs{grid-template-columns:1fr}
   .leg+.leg{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .racelog li{grid-template-columns:1fr;gap:2px}
+  .racelog li{grid-template-columns:1fr auto;gap:2px 14px}
+  .racelog time{grid-column:1/-1}
+  .years .hrs{width:26%}
+  .years .hrs i{left:10px;width:calc((100% - 46px)*var(--w))}
   .podium-legend{grid-template-columns:repeat(2,1fr)}
   .bar-row{grid-template-columns:78px 1fr 36px}
   .facts.three{grid-template-columns:1fr}
