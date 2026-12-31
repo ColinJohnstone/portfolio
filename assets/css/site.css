@@ -340,28 +340,41 @@ ul,ol{padding:0;list-style:none}
 .race-bar .k{font:500 .66rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.8;white-space:nowrap}
 .race-bar .t{font:500 clamp(.95rem,1.5vw,1.35rem)/1 var(--font);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .race-legs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.leg{display:grid;gap:5px;padding:16px 14px 6px 0}
+.leg{display:grid;gap:5px;align-content:start;padding:16px 14px 6px 0}
 .leg+.leg{padding-left:16px;border-left:1px solid var(--line)}
 .leg .k{font:500 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .leg b{color:var(--ink);font:500 1.9rem/1 var(--font);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .leg span{font-size:.86rem;color:var(--ink-2)}
-.perf{display:grid;gap:clamp(44px,5vw,64px);min-width:0}
-.perf-block{display:grid;gap:18px;min-width:0}
-.perf-note{font-size:.84rem;line-height:1.55;color:var(--ink-3);max-width:62ch}
-.years{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
-.years th,.years td{padding:12px 8px 12px 0;text-align:right;border-bottom:1px solid var(--line)}
-.years th:first-child{text-align:left}
-.years thead th{font:500 .68rem/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
-.years tbody th{font-weight:550;color:var(--ink)}
-.years .hrs{width:34%;padding-right:0;position:relative}
-.years thead th:last-child{padding-right:0}
-.years .hrs i{position:absolute;left:18px;top:50%;height:8px;margin-top:-4px;width:calc((100% - 62px)*var(--w));background:var(--accent);border-radius:2px}
-.racelog{display:grid;margin-top:6px}
-.racelog li{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font-size:.95rem}
-.racelog time{font:500 .75rem var(--mono);color:var(--ink-3)}
-.racelog b{color:var(--ink);font-weight:550}
-.racelog.times span:last-child{font:500 1rem var(--font);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
-.racelog:not(.times) span:last-child{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.perf-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start;margin-bottom:clamp(40px,5vw,72px)}
+.perf-head .label{display:block;margin-bottom:22px}
+.perf-head .h2{max-width:11ch}
+.perf-intro{display:grid;gap:22px}
+.perf-block{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,5vw,80px);padding-block:clamp(28px,3.4vw,44px);border-top:1px solid var(--line-2)}
+.perf-block:last-child{padding-bottom:0}
+.perf-side{display:grid;gap:10px;align-content:start}
+.perf-note{font-size:.875rem;line-height:1.55;color:var(--ink-3);max-width:46ch}
+.perf-main{min-width:0}
+.bests{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.bests div{display:grid;gap:8px;align-content:start}
+.bests dt,.total h4{font-weight:500;font-size:.95rem;color:var(--ink-2)}
+.bests dd{font:500 clamp(1.7rem,2.9vw,2.6rem)/1 var(--font);letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
+.bests .when{font:400 .875rem/1.4 var(--font);letter-spacing:0;color:var(--ink-3)}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px)}
+.total .big{font:500 clamp(1.7rem,2.9vw,2.6rem)/1 var(--font);letter-spacing:-.045em;color:var(--ink);margin:8px 0 20px;font-variant-numeric:tabular-nums}
+.total .big span{font-size:1rem;letter-spacing:0;color:var(--ink-3)}
+.total ul{display:grid;gap:9px}
+.total li{display:grid;grid-template-columns:36px minmax(0,1fr) 42px;gap:10px;align-items:center;font-size:.875rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.total li i{height:10px;width:calc(100%*var(--w));background:var(--accent);border-radius:0 4px 4px 0}
+.total li b{font-weight:500;color:var(--ink);text-align:right}
+.log{display:grid;gap:28px}
+.log-year{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px}
+.log-year h4{font-weight:550;font-size:1rem;line-height:1.5;color:var(--ink)}
+.log-year li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.log-year li:first-child{padding-top:0}
+.log-year time{font-size:.875rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.log-year b{font-weight:500;color:var(--ink)}
+.log-year small{display:block;font-size:.875rem;line-height:1.45;color:var(--ink-3)}
+.log-year .t{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .cards-3,.cards-2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{display:grid;gap:12px;align-content:start;padding-top:18px;border-top:1px solid var(--ink)}
@@ -406,6 +419,8 @@ html:not(.js) .bars .track i{width:var(--w)}
   .project-media.pin{position:static}
   .split{grid-template-columns:1fr}
   .split .sticky{position:static}
+  .perf-head,.perf-block{grid-template-columns:minmax(0,1fr)}
+  .perf-head .h2{max-width:none}
   .split .sticky .h2{max-width:none}
   .section-head,.subhead{grid-template-columns:1fr}
   .sub-grid{grid-template-columns:1fr}
@@ -440,10 +455,10 @@ html:not(.js) .bars .track i{width:var(--w)}
   .tl-item::before{top:6px;left:1px}
   .race-legs{grid-template-columns:1fr}
   .leg+.leg{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .racelog li{grid-template-columns:1fr auto;gap:2px 14px}
-  .racelog time{grid-column:1/-1}
-  .years .hrs{width:26%}
-  .years .hrs i{left:10px;width:calc((100% - 46px)*var(--w))}
+  .bests{grid-template-columns:1fr 1fr}
+  .totals{grid-template-columns:1fr;gap:36px}
+  .log-year{grid-template-columns:1fr;gap:12px}
+  .log-year li{grid-template-columns:52px minmax(0,1fr) auto;gap:12px}
   .podium-legend{grid-template-columns:repeat(2,1fr)}
   .bar-row{grid-template-columns:78px 1fr 36px}
   .facts.three{grid-template-columns:1fr}
