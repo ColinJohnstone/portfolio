@@ -43,6 +43,7 @@ Everything is plain HTML. Pipe Stats is the `<article class="project">` in `proj
 - **Fuel Quest and Training Dashboard** are private. Their screenshots come from the real, unmodified apps running locally on generated demo data (a "Demo Athlete"), never from personal logs. The pages say so.
 - **NetWatch** is private too. It runs unmodified on a made-up household with documentation-only network addresses. No real devices appear.
 - **Smarty Party** uses the screenshots from its own repository. **T3 Garmin Bridge** has no screenshots yet, so its card shows a diagram. So does the **Mission Control fork**, which has no screen of its own.
+- **2026 across Canada** was captured from its live page, switched to kilometres.
 - **Ascend the Highlands** (the BagpipeGame repository) was built and played locally for its screenshots.
 
 The social preview image (`assets/og.png`) is 1200 × 630.
